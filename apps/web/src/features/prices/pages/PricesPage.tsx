@@ -60,7 +60,7 @@ function PricesContent({ data }: { data: Workspace }) {
       />
       <div className="figma-two-column">
         <div className="min-w-0 space-y-4">
-          <section className="takita-panel">
+          <section className="takita-panel" data-tour="price-chart">
             <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-xl">Tren harga</h2>
               <select
@@ -118,7 +118,7 @@ function PricesContent({ data }: { data: Workspace }) {
             Harga prediksi bisa berubah mengikuti kondisi pasar.
           </p>
         </div>
-        <aside className="takita-panel">
+        <aside className="takita-panel" data-tour="price-list">
           <h2 className="text-xl">Daftar harga</h2>
           <p className="mb-4 mt-1 text-xs text-muted-ink">Perubahan dari catatan sebelumnya</p>
           <div className="space-y-2">

@@ -28,6 +28,7 @@ import { ConfirmDialog } from '@/components/shared/ConfirmDialog'
 import { cn } from '@/lib/utils'
 import { isMockMode } from '@/lib/demo-api'
 import taki from '@/assets/takita/mascot/taki-sapa.png'
+import { Tutorial } from '@/features/tutorial/components/Tutorial'
 
 const navigation = [
   { to: '/dashboard', label: 'Beranda', icon: House },
@@ -236,6 +237,11 @@ export function OwnerLayout() {
             <CalendarDays size={18} />
             Jumat, 25 Des 2026
           </span>
+          <Tutorial
+            key={`${session.userId}-${session.businessId}-${location.pathname}`}
+            session={session.tutorial}
+            ready={query.isSuccess}
+          />
           <Link
             to="/notifications"
             aria-label={`Notifikasi${unread === null ? ', belum dimuat' : `, ${unread} belum dibaca`}`}

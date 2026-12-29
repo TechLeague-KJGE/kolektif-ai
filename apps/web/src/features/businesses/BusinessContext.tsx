@@ -1,8 +1,14 @@
 import { createContext, useContext, useState, type PropsWithChildren } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { isMockMode } from '@/lib/demo-api'
+import { beginTutorialSession, type TutorialSession } from '@/features/tutorial/tutorial-session'
 
-type DemoSession = { role: 'owner' | 'reviewer'; userId: string; businessId: string }
+type DemoSession = {
+  role: 'owner' | 'reviewer'
+  userId: string
+  businessId: string
+  tutorial: TutorialSession
+}
 type BusinessContextValue = {
   session: DemoSession | null
   enter: (role: DemoSession['role'], businessId?: string) => void
@@ -20,7 +26,14 @@ export function BusinessProvider({ children }: PropsWithChildren) {
   function enter(role: DemoSession['role'], businessId = 'melati') {
     if (!isMockMode) return
     clear()
-    setSession({ role, userId: `demo-${role}`, businessId })
+    const userId = `demo-${role}`
+    setSession({
+      role,
+      userId,
+      businessId,
+      tutorial:
+        role === 'owner' ? beginTutorialSession(userId) : { automatic: false, visited: new Set() },
+    })
   }
   function switchBusiness(businessId: string) {
     clear()

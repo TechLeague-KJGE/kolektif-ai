@@ -123,6 +123,70 @@
     @apply rounded-panel border border-stroke bg-surface p-4 shadow-panel sm:p-5;
   }
 
+  .tutorial-dialog {
+    @apply m-auto w-[calc(100%-2rem)] max-w-4xl overflow-hidden rounded-panel border border-stroke bg-surface p-0 text-ink shadow-popover;
+    max-height: calc(100dvh - 2rem);
+  }
+  .tutorial-dialog::backdrop {
+    background: color-mix(in srgb, var(--color-ink) 60%, transparent);
+  }
+  .tutorial-hub {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    height: min(650px, calc(100dvh - 130px));
+  }
+  .tutorial-topics {
+    @apply overflow-y-auto border-r border-stroke bg-canvas p-4;
+  }
+  .tutorial-hub-content {
+    @apply min-w-0 overflow-y-auto p-4 sm:p-6;
+  }
+  .tutorial-dialog-spotlight {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .tutorial-dialog-spotlight::backdrop {
+    background: transparent;
+  }
+  .tutorial-highlight {
+    position: fixed;
+    pointer-events: none;
+    border-radius: var(--radius-control);
+    outline: 3px solid var(--color-accent);
+    box-shadow: 0 0 0 9999px color-mix(in srgb, var(--color-ink) 65%, transparent);
+  }
+  .tutorial-shade {
+    position: fixed;
+    inset: 0;
+    background: color-mix(in srgb, var(--color-ink) 65%, transparent);
+  }
+  .tutorial-card {
+    @apply fixed w-[380px] max-w-[calc(100%-1.5rem)] overflow-y-auto rounded-panel border border-stroke bg-surface p-5 shadow-popover;
+    max-height: calc(100dvh - 24px);
+  }
+  @media (width < 768px) {
+    .tutorial-hub {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto minmax(0, 1fr);
+    }
+    .tutorial-topics {
+      border-right: 0;
+      border-bottom: 1px solid var(--color-stroke);
+    }
+    .tutorial-card {
+      max-height: 55dvh;
+    }
+  }
+
   .taki-tip {
     @apply flex items-center gap-4 rounded-panel bg-blue-soft px-4 py-3;
   }

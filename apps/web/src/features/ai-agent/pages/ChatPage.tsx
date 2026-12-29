@@ -119,7 +119,7 @@ function ChatContent({ data }: { data: Workspace }) {
             <p className="mt-2 text-sm text-muted-ink">
               Taki bisa bantu cek stok, pantau harga, dan hitung biaya belanja.
             </p>
-            <div className="mb-8 mt-12 grid gap-4 md:grid-cols-3">
+            <div className="mb-8 mt-12 grid gap-4 md:grid-cols-3" data-tour="chat-suggestions">
               {[
                 {
                   text: 'Bahan apa yang perlu dibeli untuk 3 hari?',

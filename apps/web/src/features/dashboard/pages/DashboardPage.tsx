@@ -40,7 +40,7 @@ function DashboardContent({ data }: { data: Workspace }) {
   const draft = data.plans.find((p) => p.status === 'draft')
   return (
     <>
-      <section className="dashboard-banner">
+      <section className="dashboard-banner" data-tour="dashboard-welcome">
         <div className="relative z-10 sm:max-w-[65%]">
           <PageHeading title="Beranda" className="text-2xl sm:text-[31px]">
             Selamat pagi, pemilik warung!
@@ -66,7 +66,7 @@ function DashboardContent({ data }: { data: Workspace }) {
           className="absolute right-2 top-0 hidden h-full w-[34%] object-contain sm:block"
         />
       </section>
-      <div className="mb-5 grid gap-4 md:grid-cols-3">
+      <div className="mb-5 grid gap-4 md:grid-cols-3" data-tour="dashboard-metrics">
         <Link to="/settings">
           <Metric
             icon={ShoppingBasket}
@@ -92,7 +92,7 @@ function DashboardContent({ data }: { data: Workspace }) {
         </Link>
       </div>
       <div className="figma-two-column">
-        <section className="takita-panel min-w-0">
+        <section className="takita-panel min-w-0" data-tour="dashboard-prices">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-lg">Tren harga ayam</h2>
             <Link to="/prices?ingredient=chicken" className="py-2 text-sm font-bold text-link">
@@ -128,7 +128,7 @@ function DashboardContent({ data }: { data: Workspace }) {
             </>
           )}
         </section>
-        <section className="takita-panel">
+        <section className="takita-panel" data-tour="dashboard-stock">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="text-lg">Stok dapur</h2>
             <Link to="/kitchen" className="text-xs font-bold text-link">
