@@ -22,7 +22,6 @@ import {
   type Workspace,
 } from '@/features/businesses/schemas'
 import { formatCurrency } from '@/lib/format'
-import { IngredientIcon } from '@/components/shared/IngredientIcon'
 import { TakiTip } from '@/components/shared/TakiTip'
 import { availableBudget } from '@/features/businesses/lib/workspace'
 import taki from '@/assets/takita/mascot/taki-daftar.png'
@@ -64,7 +63,6 @@ function ReceivingContent({ data }: { data: Workspace }) {
         <div className="my-8 rounded-control bg-canvas p-4">
           {receipt.lines.map((line) => (
             <div key={line.ingredientId} className="flex flex-wrap items-center gap-3 py-3 text-sm">
-              <IngredientIcon name={line.name} />
               <strong className="flex-1 text-left">{line.name}</strong>
               <span>
                 Ditambah {line.quantity.toLocaleString('id-ID')} {line.unit}
@@ -241,10 +239,7 @@ function ReceiptForm({
           {lines.map((line, index) => (
             <tr key={line.ingredientId}>
               <td className="takita-cell">
-                <span className="flex items-center gap-2">
-                  <IngredientIcon name={line.name} />
-                  <strong>{line.name}</strong>
-                </span>
+                <strong>{line.name}</strong>
                 <p className="mt-2 text-xs text-muted-ink">
                   Sisa{' '}
                   {(Math.round((line.quantity - line.received) * 1000) / 1000).toLocaleString(

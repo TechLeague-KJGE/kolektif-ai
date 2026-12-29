@@ -3,7 +3,6 @@ import { useSearchParams } from 'react-router-dom'
 import { useQueries, useQuery } from '@tanstack/react-query'
 import { useBusiness } from '@/features/businesses/BusinessContext'
 import { WorkspaceView, ScreenHeading, Notice, DataTable } from '@/components/shared/WorkspaceUi'
-import { IngredientIcon } from '@/components/shared/IngredientIcon'
 import { TakiTip } from '@/components/shared/TakiTip'
 import { LinkButton } from '@/components/shared/LinkButton'
 import { Button } from '@/components/ui/button'
@@ -60,7 +59,7 @@ function PricesContent({ data }: { data: Workspace }) {
       />
       <div className="figma-two-column">
         <div className="min-w-0 space-y-4">
-          <section className="takita-panel">
+          <section className="takita-panel" data-tour="price-chart">
             <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-xl">Tren harga</h2>
               <select
@@ -118,7 +117,7 @@ function PricesContent({ data }: { data: Workspace }) {
             Harga prediksi bisa berubah mengikuti kondisi pasar.
           </p>
         </div>
-        <aside className="takita-panel">
+        <aside className="takita-panel" data-tour="price-list">
           <h2 className="text-xl">Daftar harga</h2>
           <p className="mb-4 mt-1 text-xs text-muted-ink">Perubahan dari catatan sebelumnya</p>
           <div className="space-y-2">
@@ -136,7 +135,6 @@ function PricesContent({ data }: { data: Workspace }) {
                   onClick={() => update('ingredient', item.id)}
                   className={`flex min-h-24 w-full items-center gap-3 rounded-control p-3 text-left ${ingredient === item.id ? 'bg-blue-soft' : 'hover:bg-canvas'}`}
                 >
-                  <IngredientIcon name={item.name} />
                   <span className="flex-1 text-sm">
                     <strong className="block">{item.name}</strong>
                     <span className="text-xs text-muted-ink">per kg</span>

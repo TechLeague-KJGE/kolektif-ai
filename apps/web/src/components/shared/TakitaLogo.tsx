@@ -1,5 +1,4 @@
 import brandMark from '@/assets/takita/brand/warung-dan-grafik.svg'
-import pinkDot from '@/assets/takita/brand/titik-pink.svg'
 
 export function TakitaLogo() {
   return (
@@ -9,10 +8,9 @@ export function TakitaLogo() {
         aria-hidden="true"
         className="font-brand text-[39px] leading-[51px] tracking-[-1.365px] text-action"
       >
-        <span className="text-action">t</span>aki
-        <span className="text-action">t</span>a
-        
+        <span className="text-accent">taki</span>
+        <span className="text-action">ta</span>
       </span>
     </span>
-  )   
+  )
 }

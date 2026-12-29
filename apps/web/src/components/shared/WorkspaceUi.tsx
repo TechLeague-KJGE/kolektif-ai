@@ -31,7 +31,7 @@ export function ScreenHeading({
         </PageHeading>
         {description && <p className="mt-2 max-w-2xl text-sm text-muted-ink">{description}</p>}
       </div>
-      {action}
+      {action && <div data-tour="page-action">{action}</div>}
     </div>
   )
 }

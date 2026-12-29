@@ -15,7 +15,6 @@ import { KitchenNavigation } from '../../components/KitchenNavigation'
 import { useWorkspaceCommand } from '@/features/businesses/hooks/useWorkspace'
 import { stockStatus } from '@/features/businesses/lib/workspace'
 import type { Ingredient, Workspace } from '@/features/businesses/schemas'
-import { IngredientIcon } from '@/components/shared/IngredientIcon'
 import { TakiTip } from '@/components/shared/TakiTip'
 
 export function InventoryPage() {
@@ -48,8 +47,15 @@ function InventoryContent({ data }: { data: Workspace }) {
             ? 'Catat jumlah bahan yang tersedia saat ini.'
             : 'Kenali persediaan hari ini sebelum menyusun belanja.'
         }
-        action={!editing && <Button onClick={() => setEditing('new')}>Tambah bahan</Button>}
+        action={
+          !editing && (
+            <Button data-tour="stock-add" onClick={() => setEditing('new')}>
+              Tambah bahan
+            </Button>
+          )
+        }
       />
+      <KitchenNavigation />
       {editing && (
         <div className="figma-form-layout mb-6">
           <section className="takita-panel">
@@ -167,8 +173,12 @@ function InventoryContent({ data }: { data: Workspace }) {
       )}
       {!editing && (
         <>
-          <section className="takita-panel">
-            <details className="mb-3" open={filter !== 'all' || search !== '' || undefined}>
+          <section className="takita-panel" data-tour="stock-list">
+            <details
+              data-tour="stock-filter"
+              className="mb-3"
+              open={filter !== 'all' || search !== '' || undefined}
+            >
               <summary className="cursor-pointer py-2 text-xs font-bold text-link">
                 Cari & saring bahan
               </summary>
@@ -203,12 +213,7 @@ function InventoryContent({ data }: { data: Workspace }) {
               >
                 {items.map((item) => (
                   <tr key={item.id}>
-                    <td className="takita-cell font-bold">
-                      <span className="flex items-center gap-3">
-                        <IngredientIcon name={item.name} />
-                        {item.name}
-                      </span>
-                    </td>
+                    <td className="takita-cell font-bold">{item.name}</td>
                     <td className="takita-cell">
                       {item.stock.toLocaleString('id-ID')} {item.unit}
                     </td>
@@ -257,9 +262,6 @@ function InventoryContent({ data }: { data: Workspace }) {
               </TakiTip>
             </div>
             <LinkButton to="/ai-agent/recommendations">Lihat rencana belanja</LinkButton>
-          </div>
-          <div className="mt-6">
-            <KitchenNavigation />
           </div>
         </>
       )}

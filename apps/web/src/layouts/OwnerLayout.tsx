@@ -28,6 +28,7 @@ import { ConfirmDialog } from '@/components/shared/ConfirmDialog'
 import { cn } from '@/lib/utils'
 import { isMockMode } from '@/lib/demo-api'
 import taki from '@/assets/takita/mascot/taki-sapa.png'
+import { Tutorial } from '@/features/tutorial/components/Tutorial'
 
 const navigation = [
   { to: '/dashboard', label: 'Beranda', icon: House },
@@ -212,34 +213,44 @@ export function OwnerLayout() {
           </details>
         </div>
       </aside>
-      <header className="flex min-h-[74px] flex-wrap items-center justify-between gap-3 border-b border-stroke bg-surface px-4 py-3 sm:px-7">
-        <div className="flex items-center gap-3">
+      <header className="flex min-h-[74px] items-center justify-between gap-2 border-b border-stroke bg-surface px-3 py-3 sm:gap-3 sm:px-7">
+        <div className="flex min-w-0 flex-1 items-center gap-1 sm:gap-3">
           <Button
             ref={menuButtonRef}
             variant="ghost"
-            className="px-2 lg:hidden"
+            className="size-11 min-h-11 shrink-0 p-0 lg:hidden"
             aria-expanded={menu}
             aria-label="Buka menu"
             onClick={() => setMenu(true)}
           >
             <Menu size={23} />
           </Button>
-          <div>
-            <p className="font-heading text-lg font-bold sm:text-2xl">{title}</p>
-            <p className="text-[10px] text-muted-ink lg:hidden">
+          <div className="min-w-0">
+            <p className="truncate font-heading text-base font-bold sm:text-2xl" title={title}>
+              {title}
+            </p>
+            <p
+              className="truncate text-[10px] text-muted-ink lg:hidden"
+              title={`${query.data?.profile.name ?? 'Usaha contoh'} · Data contoh`}
+            >
               {query.data?.profile.name} · Data contoh
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-3">
-          <span className="hidden items-center gap-2 text-xs text-muted-ink sm:flex">
+        <div className="flex shrink-0 items-center gap-0.5 sm:gap-3">
+          <span className="hidden items-center gap-2 whitespace-nowrap text-xs text-muted-ink md:flex">
             <CalendarDays size={18} />
             Jumat, 25 Des 2026
           </span>
+          <Tutorial
+            key={`${session.userId}-${session.businessId}-${location.pathname}`}
+            session={session.tutorial}
+            ready={query.isSuccess}
+          />
           <Link
             to="/notifications"
             aria-label={`Notifikasi${unread === null ? ', belum dimuat' : `, ${unread} belum dibaca`}`}
-            className="relative rounded-control p-3 text-action"
+            className="relative flex size-11 shrink-0 items-center justify-center rounded-control text-action"
           >
             <Bell size={22} />
             {unread !== null && unread > 0 && (
@@ -251,7 +262,7 @@ export function OwnerLayout() {
           <Link
             to="/settings"
             aria-label="Profil pemilik contoh"
-            className="flex size-10 items-center justify-center rounded-full bg-accent-soft font-bold text-accent-ink"
+            className="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent-soft font-bold text-accent-ink"
           >
             PC
           </Link>

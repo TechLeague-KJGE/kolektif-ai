@@ -6,7 +6,7 @@ const variants = {
   primary: 'bg-action text-white hover:bg-action-hover',
   secondary: 'border border-control bg-surface text-ink hover:bg-blue-soft',
   ghost: 'text-link hover:bg-blue-soft',
-  marketing: 'rounded-full bg-accent text-on-accent hover:bg-accent-soft',
+  marketing: 'rounded-full bg-action text-white hover:bg-action-hover',
   danger: 'bg-danger text-white hover:opacity-90',
 }
 

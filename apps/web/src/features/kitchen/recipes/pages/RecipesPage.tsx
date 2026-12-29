@@ -47,6 +47,7 @@ function RecipesContent({ data }: { data: Workspace }) {
           </Button>
         }
       />
+      <KitchenNavigation />
       {!data.ingredients.length && (
         <EmptyState
           title="Tambahkan bahan dahulu"
@@ -151,9 +152,6 @@ function RecipesContent({ data }: { data: Workspace }) {
           Mulai dari menu yang paling sering dipesan.
         </EmptyState>
       )}
-      <div className="mt-6">
-        <KitchenNavigation />
-      </div>
     </>
   )
 }

@@ -12,7 +12,6 @@ import { type Profile, moneySchema } from '../schemas'
 import { onboardingIngredientSchema, type OnboardingMenu } from '../onboarding-schema'
 import { ScreenHeading, Notice } from '@/components/shared/WorkspaceUi'
 import { TakitaLogo } from '@/components/shared/TakitaLogo'
-import { IngredientIcon } from '@/components/shared/IngredientIcon'
 import { TakiTip } from '@/components/shared/TakiTip'
 import { LinkButton } from '@/components/shared/LinkButton'
 import { Button } from '@/components/ui/button'
@@ -22,21 +21,6 @@ import { isMockMode } from '@/lib/demo-api'
 import taki from '@/assets/takita/mascot/taki-daftar.png'
 import worried from '@/assets/takita/mascot/taki-bingung.png'
 import greeting from '@/assets/takita/mascot/taki-sapa.png'
-import nasi from '@/assets/takita/ingredients/nasi-goreng.png'
-import mi from '@/assets/takita/ingredients/mi-goreng.png'
-import ayam from '@/assets/takita/ingredients/ayam-geprek.png'
-import soto from '@/assets/takita/ingredients/soto-ayam.png'
-import bakso from '@/assets/takita/ingredients/bakso.png'
-import uduk from '@/assets/takita/ingredients/nasi-uduk.png'
-
-const menuImages: Record<string, string> = {
-  'nasi-goreng': nasi,
-  'mi-goreng': mi,
-  'ayam-geprek': ayam,
-  'soto-ayam': soto,
-  bakso,
-  'nasi-uduk': uduk,
-}
 const steps = [
   ['Profil usaha', 'Nama dan lokasi usahamu'],
   ['Menu jualan', 'Pilih satu menu andalan'],
@@ -177,20 +161,15 @@ export function OnboardingPage() {
                       type="button"
                       key={item.id}
                       aria-pressed={menu?.id === item.id}
-                      className={`relative rounded-panel border p-4 text-sm font-bold shadow-panel ${menu?.id === item.id ? 'border-action bg-blue-soft ring-1 ring-action' : 'border-stroke bg-surface'}`}
+                      className={`flex min-h-12 items-center justify-between gap-2 rounded-panel border p-4 text-left text-sm font-bold shadow-panel ${menu?.id === item.id ? 'border-action bg-blue-soft ring-1 ring-action' : 'border-stroke bg-surface'}`}
                       onClick={() => {
                         setMenu(item)
                         setKitchen({ ingredients: item.ingredients, portions: 20 })
                       }}
                     >
-                      <img
-                        src={menuImages[item.id]}
-                        alt=""
-                        className="mx-auto mb-3 size-24 object-contain"
-                      />
-                      {item.name}
+                      <span>{item.name}</span>
                       {menu?.id === item.id && (
-                        <Check size={20} className="absolute right-3 top-3 text-action" />
+                        <Check size={20} aria-hidden="true" className="shrink-0 text-action" />
                       )}
                     </button>
                   ))}
@@ -335,27 +314,24 @@ function KitchenStep({
             key={item.id}
             className="grid items-start gap-3 border-b border-stroke pb-4 sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)]"
           >
-            <div className="flex items-center gap-2 pt-2">
-              <IngredientIcon name={item.name} />
-              <div className="min-w-0">
-                <label className="sr-only" htmlFor={`name-${index}`}>
-                  Nama bahan {index + 1}
-                </label>
-                <Input
-                  id={`name-${index}`}
-                  className="border-0 px-1 text-sm"
-                  {...register(`ingredients.${index}.name`)}
-                />
-                <select
-                  aria-label={`Satuan ${item.name || index + 1}`}
-                  className="min-h-11 bg-transparent text-xs"
-                  {...register(`ingredients.${index}.unit`)}
-                >
-                  <option value="kg">kg</option>
-                  <option value="liter">liter</option>
-                  <option value="buah">buah</option>
-                </select>
-              </div>
+            <div className="min-w-0 pt-2">
+              <label className="sr-only" htmlFor={`name-${index}`}>
+                Nama bahan {index + 1}
+              </label>
+              <Input
+                id={`name-${index}`}
+                className="border-0 px-1 text-sm"
+                {...register(`ingredients.${index}.name`)}
+              />
+              <select
+                aria-label={`Satuan ${item.name || index + 1}`}
+                className="min-h-11 bg-transparent text-xs"
+                {...register(`ingredients.${index}.unit`)}
+              >
+                <option value="kg">kg</option>
+                <option value="liter">liter</option>
+                <option value="buah">buah</option>
+              </select>
             </div>
             {step === 2 ? (
               <>
