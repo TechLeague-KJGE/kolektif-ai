@@ -15,10 +15,13 @@ export default function Account(){
     form.reset()
     try {
       const {data,error}=await auth.signInWithPassword(credentials)
-      if(error) throw error
+      if(error) {
+        set('Login Supabase gagal. Periksa email, kata sandi, dan koneksi.')
+        return
+      }
       const rows=await request('businesses',{headers:{Authorization:'Bearer '+data.session.access_token}})
       set(rows.map(row=>row.name).join(', ') || 'Belum ada usaha.')
-    } catch {set('Periksa akun, konfigurasi API dan migrasi.')}
+    } catch {set('Gagal memeriksa akses usaha. Periksa koneksi API, DATABASE_URL, dan migrasi.')}
     finally {await auth.signOut({scope:'local'})}
   }
   return <details className="mt-8"><summary>Uji akses usaha melalui Supabase</summary>
