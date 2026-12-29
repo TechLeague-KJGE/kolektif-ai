@@ -1,0 +1,226 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Nunito';
+  src: url('../assets/takita/fonts/nunito-regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Nunito';
+  src: url('../assets/takita/fonts/nunito-bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('../assets/takita/fonts/poppins-bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Fredoka One';
+  src: url('../assets/takita/fonts/fredoka-one.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: 'Nunito', system-ui, sans-serif;
+  --font-heading: 'Poppins', 'Nunito', system-ui, sans-serif;
+  --font-brand: 'Fredoka One', 'Nunito', system-ui, sans-serif;
+  --color-canvas: #f5f9fe;
+  --color-surface: #ffffff;
+  --color-ink: #153b61;
+  --color-muted-ink: #516e89;
+  --color-action: #3576b3;
+  --color-action-hover: #245f98;
+  --color-link: #296bad;
+  --color-blue-soft: #e8f4ff;
+  --color-stroke: #ddeaf6;
+  --color-accent: #f86a9d;
+  --color-accent-soft: #ffecf3;
+  --color-accent-ink: #c02c62;
+  --color-on-accent: #0b2947;
+  --color-control: #6485a4;
+  --color-success: #006955;
+  --color-success-soft: #e7f8f1;
+  --color-warning: #945500;
+  --color-warning-soft: #fff4db;
+  --color-danger: #b42337;
+  --color-danger-soft: #fff0f1;
+  --radius-control: 0.875rem;
+  --radius-tile: 1.125rem;
+  --radius-panel: 1.375rem;
+  --radius-banner: 1.625rem;
+  --shadow-panel: 0 3px 6px rgb(36 95 152 / 4%);
+  --shadow-popover: 0 12px 32px rgb(21 59 97 / 14%);
+  --background-image-public-hero: linear-gradient(
+    114.1deg,
+    #fcfdff 0%,
+    #edf8ff 45.872%,
+    #85c3fe 91.743%
+  );
+  --background-image-brand-panel: linear-gradient(145deg, #e7f5ff, #d3ecff 48%, #a9d8ff 96%);
+}
+
+@layer base {
+  body {
+    min-width: 320px;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--color-ink);
+    background: var(--color-canvas);
+  }
+
+  :where(h1, h2, h3) {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: -0.036em;
+    line-height: 1.4;
+  }
+
+  :where(button, input, select, textarea) {
+    font: inherit;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-action-hover);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--color-surface);
+  }
+}
+
+@layer components {
+  .takita-select {
+    @apply block min-h-12 w-full min-w-0 rounded-control border border-control bg-surface px-3 py-2.5 text-base text-ink disabled:opacity-60;
+  }
+  .takita-cell {
+    @apply px-4 py-4 align-top;
+  }
+  @media (width < 640px) {
+    .takita-mobile-cards,
+    .takita-mobile-cards tbody,
+    .takita-mobile-cards tr {
+      display: block;
+    }
+    .takita-mobile-cards thead {
+      @apply sr-only;
+    }
+    .takita-mobile-cards tr {
+      @apply py-3;
+    }
+    .takita-mobile-cards td {
+      @apply flex items-center justify-between gap-4 px-4 py-2 text-right;
+    }
+    .takita-mobile-cards td::before {
+      content: attr(data-label);
+      @apply text-left text-xs font-normal text-muted-ink;
+    }
+  }
+  .takita-panel {
+    @apply rounded-panel border border-stroke bg-surface p-4 shadow-panel sm:p-5;
+  }
+
+  .taki-tip {
+    @apply flex items-center gap-4 rounded-panel bg-blue-soft px-4 py-3;
+  }
+  .taki-tip > img {
+    @apply size-20 shrink-0 object-contain;
+  }
+  .taki-tip-vertical {
+    @apply flex-col gap-5 p-6 text-center;
+  }
+  .taki-tip-vertical > img {
+    @apply size-44;
+  }
+  .figma-two-column {
+    @apply grid items-start gap-5 xl:grid-cols-[minmax(0,1.62fr)_minmax(0,1fr)];
+  }
+  .figma-form-layout {
+    @apply grid items-stretch gap-5 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)];
+  }
+  .owner-main {
+    @apply mx-auto min-w-0 max-w-[1296px] px-4 pb-24 pt-6 sm:px-7;
+  }
+  .dashboard-banner {
+    @apply relative mb-4 flex min-h-[172px] items-center overflow-hidden rounded-banner bg-brand-panel px-7 py-5;
+    background-image:
+      url('../assets/takita/decor/beranda-bukit.svg'), linear-gradient(110deg, #e8f5ff, #a8d9ff);
+    background-size: cover;
+    background-position: bottom;
+  }
+  .chat-scene {
+    background-image:
+      url('../assets/takita/decor/tanya-awan.svg'), url('../assets/takita/decor/tanya-awan-1.svg'),
+      linear-gradient(#e2f2ff, #f5f9fe 65%);
+    background-repeat: no-repeat;
+    background-position:
+      8% 12%,
+      94% 24%,
+      center;
+    background-size: 100px, 90px, cover;
+  }
+  .chat-composer {
+    @apply relative mt-8 rounded-panel border border-control bg-surface px-4 py-3 pr-20 shadow-panel;
+  }
+  .chat-composer textarea {
+    @apply block min-h-10 w-full resize-y border-0 bg-transparent text-base;
+  }
+  .chat-scene:has([data-chat-active='true']) {
+    background-image: none;
+  }
+  .onboarding-shell {
+    @apply mx-auto grid min-h-dvh max-w-[1280px] bg-surface md:grid-cols-[36%_1fr];
+  }
+  .onboarding-sidebar {
+    @apply relative flex flex-col overflow-hidden rounded-b-banner bg-brand-panel p-6 md:rounded-r-banner md:p-10;
+    background-image:
+      url('../assets/takita/decor/daftar-bukit.svg'), linear-gradient(#eff8ff, #a4d5ff);
+    background-repeat: no-repeat;
+    background-position: bottom;
+    background-size: contain;
+  }
+
+  .takita-chart .recharts-default-tooltip {
+    border: 1px solid var(--color-stroke) !important;
+    border-radius: var(--radius-control);
+    background: var(--color-surface) !important;
+    color: var(--color-ink);
+    box-shadow: var(--shadow-popover);
+  }
+}
+
+@layer utilities {
+  .figma-form-layout .editor-fields {
+    @apply grid-cols-1;
+  }
+  .auth-form input {
+    @apply border-2 border-accent-ink;
+  }
+  .auth-form h1 {
+    @apply text-center text-2xl text-action;
+  }
+  .auth-form button[type='submit'],
+  .onboarding-shell button[type='submit'] {
+    @apply bg-accent text-on-accent hover:bg-accent/90;
+  }
+  .onboarding-shell h1 {
+    @apply sm:text-[35px];
+  }
+}
+
+.text-candy {
+  background-image: linear-gradient(
+    180deg,
+    #4aabf2 10%,
+    #759ef0 35%,
+    #a38be8 45%,
+    #d17cda 55%,
+    #ff70b5 80%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}

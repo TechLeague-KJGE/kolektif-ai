@@ -1,5 +1,0 @@
-@import "tailwindcss";
-body {background:#f5f6ef;color:#163b32;font-family:Inter,system-ui,sans-serif}
-section {@apply bg-white border border-black/10 rounded-3xl p-6;}
-input {@apply block w-full border border-stone-300 rounded-lg p-2.5 mt-1 bg-white text-base text-emerald-950 focus:outline-emerald-700;}
-h2 {@apply font-semibold text-lg mb-4;}

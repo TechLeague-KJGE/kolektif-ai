@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="353" height="52" viewBox="0 0 353 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+<ellipse id="Bayangan" cx="176.5" cy="26" rx="176.5" ry="26" fill="url(#paint0_radial_0_10)"/>
+<defs>
+<radialGradient id="paint0_radial_0_10" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(176.5 26) scale(176.5 26)">
+<stop stop-color="#4878BC" stop-opacity="0.34"/>
+<stop offset="1" stop-color="#4878BC" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>
