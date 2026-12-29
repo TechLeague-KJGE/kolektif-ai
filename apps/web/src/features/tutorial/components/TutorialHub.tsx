@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { guides, type TutorialGuide } from '../guides'
 import { TutorialDialog } from './TutorialDialog'
+import { MobileTopicPicker } from './MobileTopicPicker'
 import taki from '@/assets/takita/mascot/taki-sapa.png'
 
 export function TutorialHub({
@@ -25,29 +26,7 @@ export function TutorialHub({
   return (
     <TutorialDialog title="Panduan Takita" onClose={onClose}>
       <div className="tutorial-hub">
-        <label className="border-b border-stroke bg-canvas px-4 py-3 text-sm font-bold md:hidden">
-          Pilih fitur
-          <select
-            className="takita-select mt-1"
-            value={selected.path}
-            onChange={(event) => {
-              const topic = topics.find((guide) => guide.path === event.target.value)
-              if (topic) setSelected(topic)
-            }}
-          >
-            {groups.map((group) => (
-              <optgroup key={group} label={group}>
-                {topics
-                  .filter((guide) => guide.group === group)
-                  .map((guide) => (
-                    <option key={guide.path} value={guide.path}>
-                      {guide.title}
-                    </option>
-                  ))}
-              </optgroup>
-            ))}
-          </select>
-        </label>
+        <MobileTopicPicker topics={topics} selected={selected} onSelect={setSelected} />
         <nav aria-label="Topik panduan" className="tutorial-topics hidden md:block">
           <p className="mb-4 text-xs text-muted-ink">Pilih yang ingin kamu pelajari.</p>
           {groups.map((group) => (
@@ -84,12 +63,14 @@ export function TutorialHub({
           className="tutorial-hub-content"
           aria-label={`Panduan ${selected.title}`}
         >
-          <div className="mb-6 flex items-center gap-4 rounded-panel bg-blue-soft p-4">
-            <img src={taki} alt="" className="size-20 shrink-0 object-contain" />
+          <div className="mb-4 flex items-center gap-3 rounded-panel bg-blue-soft p-3 md:mb-6 md:gap-4 md:p-4">
+            <img src={taki} alt="" className="size-10 shrink-0 object-contain md:size-20" />
             <div>
-              <p className="mb-1 text-xs font-bold text-action">BELAJAR BARENG TAKI</p>
-              <h3 className="text-xl">{selected.title}</h3>
-              <p className="mt-2 text-sm text-muted-ink">{selected.description}</p>
+              <p className="mb-1 hidden text-xs font-bold text-action md:block">
+                BELAJAR BARENG TAKI
+              </p>
+              <h3 className="text-lg md:text-xl">{selected.title}</h3>
+              <p className="mt-1 text-sm text-muted-ink md:mt-2">{selected.description}</p>
             </div>
           </div>
           <div className="mb-4 flex items-center gap-2 text-sm font-bold">
@@ -98,13 +79,13 @@ export function TutorialHub({
           </div>
           <ol className="space-y-3">
             {selected.steps.map((step, index) => (
-              <li key={step.target} className="rounded-control border border-stroke p-4">
-                <div className="flex items-start gap-3">
+              <li key={step.target} className="rounded-control border border-stroke p-3 md:p-4">
+                <div className="flex items-start gap-2 md:gap-3">
                   <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-blue-soft text-sm font-bold text-action">
                     {index + 1}
                   </span>
                   <div>
-                    <h4 className="font-bold">{step.title}</h4>
+                    <h4 className="text-sm font-bold md:text-base">{step.title}</h4>
                     <p className="mt-2 text-sm text-muted-ink">{step.description}</p>
                     <Button
                       variant="ghost"

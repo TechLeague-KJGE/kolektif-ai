@@ -135,3 +135,31 @@ it('target yang hilang dijelaskan dan panduan bisa ditutup tanpa membuat data', 
   fireEvent.click(screen.getByRole('button', { name: 'Tutup panduan' }))
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
 })
+
+it('pemilih fitur ringkas bisa ditutup dengan Escape dan memilih topik tanpa berpindah halaman', () => {
+  setup({ automatic: false, visited: new Set() })
+  fireEvent.click(screen.getByRole('button', { name: 'Panduan' }))
+  const picker = screen.getByRole('button', { name: 'Pilih fitur Beranda' })
+  fireEvent.click(picker)
+  expect(picker).toHaveAttribute('aria-expanded', 'true')
+  const options = screen.getByRole('region', { name: 'Pilihan fitur panduan' })
+  fireEvent.keyDown(within(options).getByRole('button', { name: 'Stok dapur' }), { key: 'Escape' })
+  expect(screen.queryByRole('region', { name: 'Pilihan fitur panduan' })).not.toBeInTheDocument()
+  expect(screen.getByRole('dialog', { name: 'Panduan Takita' })).toBeVisible()
+  expect(picker).toHaveFocus()
+
+  fireEvent.click(picker)
+  fireEvent.click(
+    within(screen.getByRole('region', { name: 'Pilihan fitur panduan' })).getByRole('button', {
+      name: 'Pilihan usaha',
+    }),
+  )
+  expect(screen.getByRole('button', { name: 'Pilih fitur Pilihan usaha' })).toHaveFocus()
+  expect(screen.getByRole('region', { name: 'Panduan Pilihan usaha' })).toBeVisible()
+  expect(screen.getByRole('heading', { name: '/dashboard' })).toBeInTheDocument()
+  expect(screen.queryByRole('region', { name: 'Pilihan fitur panduan' })).not.toBeInTheDocument()
+
+  fireEvent.click(picker)
+  fireEvent.pointerDown(screen.getByRole('heading', { name: 'Panduan Takita' }))
+  expect(picker).toHaveAttribute('aria-expanded', 'false')
+})

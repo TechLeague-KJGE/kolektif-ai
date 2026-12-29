@@ -139,7 +139,11 @@
     @apply overflow-y-auto border-r border-stroke bg-canvas p-4;
   }
   .tutorial-hub-content {
-    @apply min-w-0 overflow-y-auto p-4 sm:p-6;
+    @apply min-h-0 min-w-0 overflow-y-auto overscroll-y-contain p-3 md:p-6;
+  }
+  .tutorial-topic-options {
+    @apply absolute inset-x-3 top-full z-10 mt-1 overflow-y-auto overscroll-y-contain rounded-control border border-stroke bg-surface p-1 shadow-popover;
+    max-height: min(240px, 32dvh);
   }
   .tutorial-dialog-spotlight {
     position: fixed;
@@ -174,9 +178,18 @@
     max-height: calc(100dvh - 24px);
   }
   @media (width < 768px) {
+    .tutorial-dialog:not(.tutorial-dialog-spotlight) {
+      display: flex;
+      flex-direction: column;
+      width: min(400px, calc(100% - 2rem));
+      height: min(600px, 78dvh);
+    }
     .tutorial-hub {
       grid-template-columns: minmax(0, 1fr);
       grid-template-rows: auto minmax(0, 1fr);
+      flex: 1;
+      min-height: 0;
+      height: auto;
     }
     .tutorial-topics {
       border-right: 0;
@@ -265,10 +278,6 @@
   }
   .auth-form h1 {
     @apply text-center text-2xl text-action;
-  }
-  .auth-form button[type='submit'],
-  .onboarding-shell button[type='submit'] {
-    @apply bg-accent text-on-accent hover:bg-accent/90;
   }
   .onboarding-shell h1 {
     @apply sm:text-[35px];

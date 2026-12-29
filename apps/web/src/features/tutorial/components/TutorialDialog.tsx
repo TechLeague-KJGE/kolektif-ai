@@ -38,7 +38,7 @@ export function TutorialDialog({
     >
       <div
         className={cn(
-          'flex items-center justify-between gap-3 border-b border-stroke p-4 sm:px-6',
+          'flex shrink-0 items-center justify-between gap-3 border-b border-stroke px-4 py-2 md:p-4 md:px-6',
           spotlight && 'sr-only',
         )}
       >
@@ -51,7 +51,7 @@ export function TutorialDialog({
             variant="ghost"
             aria-label="Tutup panduan"
             onClick={onClose}
-            className="px-3"
+            className="size-11 min-h-11 shrink-0 p-0"
           >
             <X size={20} />
           </Button>

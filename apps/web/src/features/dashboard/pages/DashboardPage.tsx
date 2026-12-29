@@ -11,7 +11,6 @@ import { formatCurrency } from '@/lib/format'
 import { Button } from '@/components/ui/button'
 import taki from '@/assets/takita/mascot/taki-belanja.png'
 import { PageHeading } from '@/components/shared/PageHeading'
-import { IngredientIcon } from '@/components/shared/IngredientIcon'
 import { ShoppingBasket, Package } from 'lucide-react'
 
 export function DashboardPage() {
@@ -146,7 +145,6 @@ function DashboardContent({ data }: { data: Workspace }) {
                       to={`/kitchen?ingredient=${item.id}`}
                       className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm"
                     >
-                      <IngredientIcon name={item.name} />
                       <span className="flex-1">
                         <strong className="block">{item.name}</strong>
                         <span className="text-xs text-muted-ink">

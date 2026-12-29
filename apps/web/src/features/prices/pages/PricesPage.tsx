@@ -3,7 +3,6 @@ import { useSearchParams } from 'react-router-dom'
 import { useQueries, useQuery } from '@tanstack/react-query'
 import { useBusiness } from '@/features/businesses/BusinessContext'
 import { WorkspaceView, ScreenHeading, Notice, DataTable } from '@/components/shared/WorkspaceUi'
-import { IngredientIcon } from '@/components/shared/IngredientIcon'
 import { TakiTip } from '@/components/shared/TakiTip'
 import { LinkButton } from '@/components/shared/LinkButton'
 import { Button } from '@/components/ui/button'
@@ -136,7 +135,6 @@ function PricesContent({ data }: { data: Workspace }) {
                   onClick={() => update('ingredient', item.id)}
                   className={`flex min-h-24 w-full items-center gap-3 rounded-control p-3 text-left ${ingredient === item.id ? 'bg-blue-soft' : 'hover:bg-canvas'}`}
                 >
-                  <IngredientIcon name={item.name} />
                   <span className="flex-1 text-sm">
                     <strong className="block">{item.name}</strong>
                     <span className="text-xs text-muted-ink">per kg</span>

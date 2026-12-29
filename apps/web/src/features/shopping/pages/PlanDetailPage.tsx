@@ -17,7 +17,6 @@ import type { Workspace, ShoppingPlan } from '@/features/businesses/schemas'
 import { formatCurrency } from '@/lib/format'
 import { PlanForm } from '../components/PlanForm'
 import { planStatusNames } from './PlansPage'
-import { IngredientIcon } from '@/components/shared/IngredientIcon'
 import { TakiTip } from '@/components/shared/TakiTip'
 
 export function PlanDetailPage() {
@@ -86,13 +85,10 @@ function PlanContent({ data, plan }: { data: Workspace; plan: ShoppingPlan }) {
               {plan.lines.map((line) => (
                 <tr key={line.ingredientId}>
                   <td className="takita-cell font-bold">
-                    <span className="flex items-center gap-3">
-                      <IngredientIcon name={line.name} />
-                      <span>
-                        {line.name}
-                        <span className="mt-1 block text-xs font-normal text-muted-ink">
-                          Stok {line.stock} {line.unit}
-                        </span>
+                    <span>
+                      {line.name}
+                      <span className="mt-1 block text-xs font-normal text-muted-ink">
+                        Stok {line.stock} {line.unit}
                       </span>
                     </span>
                   </td>

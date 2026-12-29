@@ -89,10 +89,12 @@ export function Tutorial({ session, ready }: { session: TutorialSession; ready: 
         variant="ghost"
         onClick={() => setView({ kind: 'hub' })}
         aria-haspopup="dialog"
-        className="gap-2 px-3 text-sm"
+        aria-label="Panduan"
+        title="Panduan"
+        className="size-11 min-h-11 shrink-0 gap-2 p-0 text-sm sm:w-auto sm:px-3"
       >
         <CircleHelp size={20} aria-hidden="true" />
-        Panduan
+        <span className="hidden sm:inline">Panduan</span>
       </Button>
       {view.kind === 'hub' && (
         <TutorialHub current={guide} ready={ready} onStart={start} onClose={close} />

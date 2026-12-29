@@ -1,6 +1,5 @@
 import type { ChatMessage } from '../api/chatApi'
 import { Badge, DataTable } from '@/components/shared/WorkspaceUi'
-import { IngredientIcon } from '@/components/shared/IngredientIcon'
 import { PriceChart } from '@/features/prices/components/PriceChart'
 import { formatCurrency } from '@/lib/format'
 
@@ -15,12 +14,7 @@ export function ChatReplyCard({ card }: { card: NonNullable<ChatMessage['card']>
         >
           {card.items.map((i) => (
             <tr key={i.name}>
-              <td className="takita-cell">
-                <span className="flex items-center gap-2">
-                  <IngredientIcon name={i.name} className="size-8" />
-                  {i.name}
-                </span>
-              </td>
+              <td className="takita-cell">{i.name}</td>
               <td className="takita-cell">
                 {i.stock.toLocaleString('id-ID')} {i.unit}
               </td>

@@ -15,7 +15,6 @@ import { KitchenNavigation } from '../../components/KitchenNavigation'
 import { useWorkspaceCommand } from '@/features/businesses/hooks/useWorkspace'
 import { stockStatus } from '@/features/businesses/lib/workspace'
 import type { Ingredient, Workspace } from '@/features/businesses/schemas'
-import { IngredientIcon } from '@/components/shared/IngredientIcon'
 import { TakiTip } from '@/components/shared/TakiTip'
 
 export function InventoryPage() {
@@ -56,6 +55,7 @@ function InventoryContent({ data }: { data: Workspace }) {
           )
         }
       />
+      <KitchenNavigation />
       {editing && (
         <div className="figma-form-layout mb-6">
           <section className="takita-panel">
@@ -213,12 +213,7 @@ function InventoryContent({ data }: { data: Workspace }) {
               >
                 {items.map((item) => (
                   <tr key={item.id}>
-                    <td className="takita-cell font-bold">
-                      <span className="flex items-center gap-3">
-                        <IngredientIcon name={item.name} />
-                        {item.name}
-                      </span>
-                    </td>
+                    <td className="takita-cell font-bold">{item.name}</td>
                     <td className="takita-cell">
                       {item.stock.toLocaleString('id-ID')} {item.unit}
                     </td>
@@ -267,9 +262,6 @@ function InventoryContent({ data }: { data: Workspace }) {
               </TakiTip>
             </div>
             <LinkButton to="/ai-agent/recommendations">Lihat rencana belanja</LinkButton>
-          </div>
-          <div className="mt-6">
-            <KitchenNavigation />
           </div>
         </>
       )}
